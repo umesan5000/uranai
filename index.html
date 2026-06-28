@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>年月日うらない</title>
+
+<style>
+body{
+    margin:0;
+    background:#000;
+    color:#fff;
+    font-family:monospace;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    width:90%;
+    max-width:400px;
+    text-align:center;
+}
+
+h1{
+    font-size:32px;
+    margin-bottom:40px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    font-size:18px;
+    margin-bottom:20px;
+    border:2px solid white;
+    background:black;
+    color:white;
+    box-sizing:border-box;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    font-size:20px;
+    background:white;
+    color:black;
+    border:none;
+    cursor:pointer;
+    transition:.2s;
+}
+
+button:hover{
+    transform:scale(1.05);
+}
+
+#result{
+    margin-top:40px;
+    display:none;
+    animation:fade .5s;
+}
+
+#fortune{
+    font-size:48px;
+    margin-bottom:20px;
+}
+
+#message{
+    font-size:18px;
+    line-height:1.8;
+}
+
+@keyframes fade{
+from{
+    opacity:0;
+    transform:translateY(20px);
+}
+to{
+    opacity:1;
+    transform:translateY(0);
+}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>年月日うらない</h1>
+
+<input type="date" id="birthday">
+
+<button onclick="fortune()">
+占う
+</button>
+
+<div id="result">
+
+<div id="fortune"></div>
+
+<div id="message"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function fortune(){
+
+const birthday=document.getElementById("birthday").value;
+
+if(!birthday){
+    alert("生年月日を入力してください");
+    return;
+}
+
+const today=new Date();
+
+const key=
+birthday+
+today.getFullYear()+
+(today.getMonth()+1)+
+today.getDate();
+
+let hash=0;
+
+for(let i=0;i<key.length;i++){
+    hash+=key.charCodeAt(i);
+}
+
+const fortunes=[
+{
+name:"大吉",
+msg:"今日は思い切って挑戦すると最高の一日になりそうです。"
+},
+{
+name:"小吉",
+msg:"少しずつ積み重ねることで良い結果につながります。"
+},
+{
+name:"吉",
+msg:"普段どおりの行動が幸運を引き寄せます。"
+},
+{
+name:"末吉",
+msg:"焦らずゆっくり進めば運気は上向いていきます。"
+}
+];
+
+const result=fortunes[hash%4];
+
+document.getElementById("fortune").innerHTML=result.name;
+document.getElementById("message").innerHTML=result.msg;
+document.getElementById("result").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
